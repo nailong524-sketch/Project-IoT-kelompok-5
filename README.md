@@ -1,123 +1,123 @@
-# 🚗 Smart Parking IoT
+# 🚗 SMART PARKING GATE – SISTEM PARKIR OTOMATIS
 
-**Smart Parking IoT** merupakan sistem parkir otomatis berbasis Internet of Things (IoT) yang dirancang untuk mengelola kapasitas parkir kendaraan menggunakan sensor ultrasonik, motor servo, LED, dan layar OLED. Sistem ini dapat mendeteksi kendaraan yang masuk dan keluar, menghitung jumlah slot parkir yang tersedia, serta memberikan informasi ketika area parkir sudah penuh.
+## 📌 Deskripsi Proyek
 
-## 📌 Fitur Utama
+**Smart Parking Gate** merupakan sistem gerbang parkir otomatis yang dirancang untuk mengatur kendaraan masuk dan keluar dari area parkir menggunakan teknologi sensor ultrasonik dan mikrokontroler Arduino.
 
-- **Deteksi Kendaraan Masuk**  
-  Menggunakan sensor ultrasonik untuk mendeteksi kendaraan yang akan memasuki area parkir.
+Sistem ini menggunakan dua sensor ultrasonik untuk mendeteksi kendaraan pada jalur masuk dan keluar, dua motor servo sebagai penggerak palang parkir, serta layar OLED untuk menampilkan informasi ketersediaan slot parkir secara langsung.
 
-- **Deteksi Kendaraan Keluar**  
-  Menggunakan sensor ultrasonik kedua untuk mendeteksi kendaraan yang meninggalkan area parkir.
+Kapasitas maksimum area parkir pada sistem ini adalah **10 kendaraan**. Apabila seluruh slot parkir telah terisi, LED indikator akan menyala sebagai tanda bahwa area parkir penuh.
 
-- **Palang Parkir Otomatis**  
-  Menggunakan motor servo untuk membuka dan menutup palang masuk maupun keluar.
+## 🎯 Tujuan Proyek
 
-- **Penghitung Slot Parkir**  
-  Menghitung jumlah slot yang tersedia secara otomatis dengan kapasitas maksimal 10 kendaraan.
-
-- **Tampilan OLED**  
-  Menampilkan jumlah slot parkir yang masih tersedia dan informasi ketika parkir penuh.
-
-- **LED Indikator**  
-  LED akan menyala ketika seluruh slot parkir telah terisi.
+1. Membuat sistem gerbang parkir otomatis.
+2. Mempermudah proses kendaraan masuk dan keluar.
+3. Menghitung jumlah slot parkir yang tersedia secara otomatis.
+4. Menampilkan informasi kapasitas parkir melalui OLED.
+5. Memberikan indikator ketika area parkir sudah penuh.
 
 ## 🛠️ Komponen yang Digunakan
 
 | No. | Komponen | Jumlah |
 |---|---|---|
-| 1 | Arduino Uno | 1 |
+| 1 | Arduino | 1 |
 | 2 | Sensor Ultrasonik HC-SR04 | 2 |
 | 3 | Motor Servo | 2 |
-| 4 | OLED Display SSD1306 128x64 | 1 |
+| 4 | OLED SSD1306 128x64 | 1 |
 | 5 | LED | 1 |
-| 6 | Resistor | 1 |
+| 6 | Resistor LED | 1 |
 | 7 | Kabel Jumper | Secukupnya |
 | 8 | Breadboard | 1 |
 
 ## 🔌 Konfigurasi Pin
 
+### Sensor Ultrasonik
+
 | Komponen | Pin Arduino |
 |---|---|
-| Trig Sensor Masuk | 2 |
-| Echo Sensor Masuk | 3 |
-| Trig Sensor Keluar | 4 |
-| Echo Sensor Keluar | 5 |
-| LED Indikator | 7 |
-| Servo Masuk | 9 |
-| Servo Keluar | 10 |
-| OLED SDA | A4 |
-| OLED SCL | A5 |
+| Trig Sensor Masuk | D2 |
+| Echo Sensor Masuk | D3 |
+| Trig Sensor Keluar | D4 |
+| Echo Sensor Keluar | D5 |
 
-## ⚙️ Cara Kerja Sistem
+### Motor Servo dan LED
 
-1. Sistem dinyalakan dan menginisialisasi seluruh komponen.
-2. OLED menampilkan informasi jumlah slot parkir yang tersedia.
-3. Sensor pertama mendeteksi kendaraan yang akan masuk.
-4. Jika slot masih tersedia, servo masuk membuka palang parkir.
-5. Setelah kendaraan melewati sensor, palang akan menutup dan jumlah slot berkurang satu.
-6. Sensor kedua mendeteksi kendaraan yang akan keluar.
-7. Servo keluar membuka palang parkir.
-8. Setelah kendaraan melewati sensor, palang menutup dan jumlah slot bertambah satu.
-9. Jika jumlah slot mencapai nol, LED indikator menyala dan OLED menampilkan tulisan "PARKIR PENUH!".
+| Komponen | Pin Arduino |
+|---|---|
+| Servo Palang Masuk | D9 |
+| Servo Palang Keluar | D10 |
+| LED Indikator | D7 |
 
-## 📚 Library yang Dibutuhkan
+### OLED SSD1306
+
+| Pin OLED | Pin Arduino |
+|---|---|
+| VCC | 5V |
+| GND | GND |
+| SDA | A4 (Uno) |
+| SCL | A5 (Uno) |
+
+## ⚙️ Fitur Utama
+
+- **Deteksi Kendaraan Masuk:** Sensor ultrasonik mendeteksi kendaraan yang mendekati gerbang masuk.
+- **Deteksi Kendaraan Keluar:** Sensor kedua mendeteksi kendaraan pada jalur keluar.
+- **Palang Otomatis:** Motor servo membuka dan menutup palang parkir.
+- **Penghitungan Slot:** Jumlah slot berkurang ketika kendaraan masuk dan bertambah ketika kendaraan keluar.
+- **Tampilan OLED:** Menampilkan jumlah slot parkir yang masih tersedia.
+- **LED Indikator:** LED menyala ketika seluruh slot parkir telah terisi.
+- **Pencegahan Penghitungan Ganda:** Menggunakan variabel status untuk mencegah satu kendaraan dihitung berulang kali.
+
+## 🔄 Cara Kerja Sistem
+
+1. Ketika sistem dinyalakan, Arduino menginisialisasi sensor, servo, LED, dan layar OLED.
+2. OLED menampilkan jumlah slot parkir yang tersedia, dengan kapasitas awal sebanyak 10 slot.
+3. Ketika kendaraan mendekati sensor masuk dalam jarak maksimal 10 cm, sistem memeriksa ketersediaan slot.
+4. Jika slot masih tersedia, servo membuka palang masuk sebesar 90 derajat.
+5. Setelah kendaraan melewati sensor, palang kembali tertutup dan jumlah slot berkurang satu.
+6. Ketika kendaraan mendekati sensor keluar, servo membuka palang keluar.
+7. Setelah kendaraan melewati sensor, palang kembali tertutup dan jumlah slot bertambah satu.
+8. Jika jumlah slot mencapai nol, LED indikator menyala dan OLED menampilkan tulisan **PARKIR PENUH!**
+
+## 📚 Library yang Digunakan
 
 Pastikan library berikut sudah terpasang pada Arduino IDE:
 
-- `Wire.h`
-- `Adafruit_GFX.h`
-- `Adafruit_SSD1306.h`
-- `Servo.h`
-
-Library yang perlu diinstal melalui Library Manager:
-- Adafruit GFX Library
-- Adafruit SSD1306
+- `Wire.h` – Komunikasi I2C.
+- `Adafruit_GFX.h` – Library grafis untuk layar OLED.
+- `Adafruit_SSD1306.h` – Mengontrol layar OLED SSD1306.
+- `Servo.h` – Mengontrol pergerakan motor servo.
 
 ## 🚀 Cara Menjalankan Program
 
-1. Pastikan semua komponen telah terhubung sesuai konfigurasi pin.
-2. Buka Arduino IDE.
-3. Salin kode program ke Arduino IDE atau buka file `.ino` proyek.
-4. Pastikan seluruh library sudah terinstal.
-5. Pilih board **Arduino Uno**.
-6. Pilih port Arduino yang digunakan.
-7. Klik tombol **Upload**.
-8. Setelah program berhasil diunggah, sistem Smart Parking IoT siap dijalankan.
+1. Buka aplikasi Arduino IDE.
+2. Hubungkan Arduino ke komputer menggunakan kabel USB.
+3. Pastikan seluruh komponen sudah terhubung sesuai konfigurasi pin.
+4. Instal library yang dibutuhkan.
+5. Buka file `Kode sensor.ino`.
+6. Pilih board Arduino yang digunakan.
+7. Pilih port COM yang sesuai.
+8. Klik tombol **Verify** untuk memeriksa kode.
+9. Klik **Upload** untuk mengunggah program ke Arduino.
+10. Setelah berhasil, sistem Smart Parking Gate siap diuji.
 
-## 📊 Kapasitas Parkir
+## 📊 Informasi Sistem
 
-| Keterangan | Jumlah |
-|---|---:|
-| Kapasitas Maksimal | 10 Kendaraan |
-| Slot Awal | 10 Slot |
+| Keterangan | Nilai |
+|---|---|
+| Nama Proyek | Smart Parking Gate |
+| Kapasitas Parkir | 10 Kendaraan |
 | Jarak Deteksi | 10 cm |
 | Sudut Servo Terbuka | 90° |
 | Sudut Servo Tertutup | 0° |
-| Waktu Tunggu Kendaraan | 2,5 Detik |
+| Waktu Tunggu Servo | 2,5 Detik |
+| Tampilan | OLED 128x64 |
+| Indikator Parkir Penuh | LED |
 
-## 📁 Struktur Repository
+## 👨‍💻 Pengembangan
 
-```text
-Smart-Parking-IoT/
-│
-├── SmartParking.ino
-├── README.md
-└── dokumentasi/
-    ├── rangkaian.jpg
-    └── hasil-proyek.jpg
-```
-
-## 🎯 Tujuan Proyek
-
-Proyek ini bertujuan untuk menerapkan teknologi Internet of Things dalam sistem pengelolaan parkir otomatis. Dengan memanfaatkan sensor dan mikrokontroler, proses pemantauan kapasitas parkir dapat dilakukan secara otomatis sehingga membantu meningkatkan efisiensi pengelolaan area parkir.
-
-## 👥 Kontributor
-
-**Kelompok 5**
-
-Proyek ini dibuat sebagai bagian dari tugas praktikum dan implementasi sistem Internet of Things (IoT).
+Proyek ini merupakan implementasi sistem otomatisasi parkir menggunakan Arduino dan sensor ultrasonik. Sistem dapat dikembangkan lebih lanjut dengan menambahkan RFID, pencatatan data parkir, koneksi internet, serta pemantauan kapasitas parkir melalui aplikasi berbasis IoT.
 
 ---
 
-**Smart Parking IoT | Automatic Parking Management System**
+**Smart Parking Gate – Automatic Parking Management System**  
+*Menggunakan teknologi otomatisasi untuk menciptakan sistem parkir yang lebih praktis, teratur, dan efisien.*
